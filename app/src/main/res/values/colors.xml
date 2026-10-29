@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="cream">#FAF8F1</color>
+    <color name="bale_green">#4C695B</color>
+    <color name="bale_green_dark">#34473D</color>
+    <color name="gold">#E8B75A</color>
+    <color name="favorite_red">#E53935</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

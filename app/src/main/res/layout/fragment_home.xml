@@ -37,8 +37,10 @@
         <ImageView
             android:id="@+id/image_building"
             android:layout_width="match_parent"
-            android:layout_height="170dp"
+            android:layout_height="150dp"
             android:layout_marginTop="12dp"
+            android:background="@drawable/bg_building_image"
+            android:clipToOutline="true"
             android:scaleType="centerCrop"
             android:src="@drawable/home_building"
             android:contentDescription="Bangunan Bale Hong" />
@@ -49,27 +51,29 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             android:orientation="horizontal"
-            android:gravity="center"
             android:weightSum="4">
 
+            <!-- ROOMS -->
             <LinearLayout
                 android:id="@+id/shortcut_rooms"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:layout_marginEnd="6dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="43dp"
-                    android:background="#4C695B"
-                    android:gravity="center"
-                    android:text="▣"
-                    android:textColor="#FFFFFF"
-                    android:textSize="24sp" />
+                    android:background="@drawable/bg_shortcut"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_rooms"
+                    android:scaleType="fitCenter"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Rooms" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -81,25 +85,28 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
+            <!-- REVIEW -->
             <LinearLayout
                 android:id="@+id/shortcut_review"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="43dp"
-                    android:background="#4C695B"
-                    android:gravity="center"
-                    android:text="☆"
-                    android:textColor="#FFFFFF"
-                    android:textSize="27sp" />
+                    android:background="@drawable/bg_shortcut"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_review"
+                    android:scaleType="fitCenter"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Review" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -111,25 +118,28 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
+            <!-- FAVORITE -->
             <LinearLayout
                 android:id="@+id/shortcut_favorite"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="43dp"
-                    android:background="#4C695B"
-                    android:gravity="center"
-                    android:text="♡"
-                    android:textColor="#FFFFFF"
-                    android:textSize="27sp" />
+                    android:background="@drawable/bg_shortcut"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_favorite"
+                    android:scaleType="fitCenter"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Favorite" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -141,25 +151,27 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
+            <!-- BOOKING -->
             <LinearLayout
                 android:id="@+id/shortcut_booking"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="12dp"
+                android:layout_marginStart="6dp"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:clickable="true"
                 android:focusable="true">
 
-                <TextView
+                <ImageView
                     android:layout_width="match_parent"
                     android:layout_height="43dp"
-                    android:background="#4C695B"
-                    android:gravity="center"
-                    android:text="➤"
-                    android:textColor="#FFFFFF"
-                    android:textSize="24sp" />
+                    android:background="@drawable/bg_shortcut"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_booking"
+                    android:scaleType="fitCenter"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Booking" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -211,13 +223,15 @@
             android:orientation="horizontal"
             android:weightSum="2">
 
+            <!-- SIGNATURE CARD -->
             <LinearLayout
                 android:id="@+id/card_signature"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="7dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_room_card"
+                android:clipToOutline="true"
                 android:elevation="3dp"
                 android:orientation="vertical"
                 android:clickable="true"
@@ -233,33 +247,71 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="14dp"
+                    android:paddingStart="12dp"
                     android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
                     android:text="Signature"
                     android:textColor="#FFFFFF"
                     android:fontFamily="@font/crimson_pro_regular"
                     android:textSize="19sp" />
 
-                <TextView
+                <!-- BED TYPE LEFT, CAPACITY RIGHT -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="8dp"
-                    android:text="▣ Single Bed     ♙ 1"
-                    android:textColor="#E8EEE8"
-                    android:fontFamily="@font/jost_light"
-                    android:textSize="12sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="8dp">
 
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_bed"
+                        android:tint="#E8EEE8"
+                        android:contentDescription="Tempat tidur" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="Single Bed"
+                        android:textColor="#E8EEE8"
+                        android:fontFamily="@font/jost_light"
+                        android:textSize="12sp"
+                        android:maxLines="1" />
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_person"
+                        android:tint="#E8EEE8"
+                        android:contentDescription="Kapasitas orang" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="1"
+                        android:textColor="#E8EEE8"
+                        android:fontFamily="@font/jost_light"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
             </LinearLayout>
 
+            <!-- DELUXE CARD -->
             <LinearLayout
                 android:id="@+id/card_deluxe"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="7dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_room_card"
+                android:clipToOutline="true"
                 android:elevation="3dp"
                 android:orientation="vertical"
                 android:clickable="true"
@@ -275,24 +327,59 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="14dp"
+                    android:paddingStart="12dp"
                     android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
                     android:text="Deluxe"
                     android:textColor="#FFFFFF"
                     android:fontFamily="@font/crimson_pro_regular"
                     android:textSize="19sp" />
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="14dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="8dp"
-                    android:text="▣ Queen Size    ♙ 2"
-                    android:textColor="#E8EEE8"
-                    android:fontFamily="@font/jost_light"
-                    android:textSize="12sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="2dp"
+                    android:paddingBottom="8dp">
 
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_bed"
+                        android:tint="#E8EEE8"
+                        android:contentDescription="Tempat tidur" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="4dp"
+                        android:text="Queen Size"
+                        android:textColor="#E8EEE8"
+                        android:fontFamily="@font/jost_light"
+                        android:textSize="12sp"
+                        android:maxLines="1" />
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@drawable/ic_person"
+                        android:tint="#E8EEE8"
+                        android:contentDescription="Kapasitas orang" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="2"
+                        android:textColor="#E8EEE8"
+                        android:fontFamily="@font/jost_light"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>
@@ -307,95 +394,187 @@
             android:fontFamily="@font/crimson_pro_regular"
             android:textSize="23sp" />
 
+        <!-- FACILITY ROW 1 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:orientation="horizontal">
 
-            <TextView
+            <!-- LIVING ROOM -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
                 android:layout_marginEnd="8dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="♧ Ruang Tamu"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_living"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Ruang tamu" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Ruang Tamu"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- WIFI -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
                 android:layout_marginEnd="8dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="⌁ Wifi"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_wifi"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Wi-Fi" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Wifi"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- KITCHEN -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="♨ Dapur Bersama"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_kitchen"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Dapur bersama" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Dapur Bersama"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
         </LinearLayout>
 
+        <!-- FACILITY ROW 2 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
-            <TextView
+            <!-- PARKING -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
                 android:layout_marginEnd="8dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="P Tempat Parkir"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_parking"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Tempat parkir" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Tempat Parkir"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- CCTV -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
                 android:layout_marginEnd="8dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="▣ CCTV"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
 
-            <TextView
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_cctv"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="CCTV" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="CCTV"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- MOSQUE -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="34dp"
-                android:background="#4C695B"
+                android:background="@drawable/bg_facility_chip"
                 android:gravity="center"
-                android:paddingStart="10dp"
-                android:paddingEnd="10dp"
-                android:text="♙ Mushola"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/jost_medium"
-                android:textSize="12sp" />
+                android:orientation="horizontal"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_mosque"
+                    android:tint="#FFFFFF"
+                    android:contentDescription="Mushola" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Mushola"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/jost_medium"
+                    android:textSize="12sp" />
+            </LinearLayout>
 
         </LinearLayout>
 
@@ -409,16 +588,156 @@
             android:fontFamily="@font/crimson_pro_regular"
             android:textSize="23sp" />
 
-        <TextView
+        <!-- RULE 1 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:text="•  Dilarang merokok di dalam kamar.\n•  Dilarang merusak dan mengotori fasilitas.\n•  Dilarang membawa tamu lawan jenis.\n•  Dilarang membawa minuman keras, narkoba, dan barang ilegal."
-            android:textColor="#34473D"
-            android:fontFamily="@font/jost_regular"
-            android:textSize="14sp"
-            android:lineSpacingExtra="3dp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#86BCA0"
+                android:textSize="30sp"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:text="Dilarang membawa hewan peliharaan."
+                android:textColor="#34473D"
+                android:fontFamily="@font/jost_regular"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:includeFontPadding="true" />
+        </LinearLayout>
+
+        <!-- RULE 2 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#86BCA0"
+                android:textSize="30sp"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:text="Dilarang merokok di dalam kamar."
+                android:textColor="#34473D"
+                android:fontFamily="@font/jost_regular"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:includeFontPadding="true" />
+        </LinearLayout>
+
+        <!-- RULE 3 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#86BCA0"
+                android:textSize="30sp"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:text="Dilarang merusak dan mengotori fasilitas."
+                android:textColor="#34473D"
+                android:fontFamily="@font/jost_regular"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:includeFontPadding="true" />
+        </LinearLayout>
+
+        <!-- RULE 4 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#86BCA0"
+                android:textSize="30sp"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:text="Dilarang membawa tamu lawan jenis."
+                android:textColor="#34473D"
+                android:fontFamily="@font/jost_regular"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:includeFontPadding="true" />
+        </LinearLayout>
+
+        <!-- RULE 5 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#86BCA0"
+                android:textSize="30sp"
+                android:includeFontPadding="true" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="3dp"
+                android:text="Dilarang membawa minuman keras, narkoba, dan barang ilegal."
+                android:textColor="#34473D"
+                android:fontFamily="@font/jost_regular"
+                android:textSize="14sp"
+                android:lineSpacingExtra="3dp"
+                android:includeFontPadding="true"
+                android:paddingBottom="4dp" />
+        </LinearLayout>
 
     </LinearLayout>
-
 </ScrollView>
