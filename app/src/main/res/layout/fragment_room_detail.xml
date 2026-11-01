@@ -2,9 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream"
+    android:background="@drawable/bg_room_detail_info"
     android:orientation="vertical">
 
+    <!-- Gambar kamar dan tombol overlay -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="300dp">
@@ -13,53 +14,43 @@
             android:id="@+id/detail_room_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:contentDescription="Foto detail kamar" />
+            android:contentDescription="Foto detail kamar"
+            android:scaleType="centerCrop" />
 
-        <FrameLayout
-            android:id="@+id/detail_back_button"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
+        <!-- Tombol kembali -->
+        <ImageButton
+            android:id="@+id/button_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_gravity="top|start"
             android:layout_marginStart="24dp"
-            android:layout_marginTop="40dp"
-            android:background="@drawable/bg_heart_button"
-            android:clickable="true"
-            android:focusable="true">
+            android:layout_marginTop="36dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="Kembali"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
+            android:elevation="4dp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="‹"
-                android:textColor="@color/bale_green_dark"
-                android:textSize="36sp"
-                android:includeFontPadding="false" />
-        </FrameLayout>
-
-        <FrameLayout
+        <!-- Tombol favorit -->
+        <ImageButton
             android:id="@+id/detail_favorite_button"
             android:layout_width="42dp"
             android:layout_height="42dp"
             android:layout_gravity="top|end"
-            android:layout_marginEnd="24dp"
             android:layout_marginTop="40dp"
-            android:background="@drawable/bg_heart_button"
+            android:layout_marginEnd="24dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_favorite"
+            android:contentDescription="Tambahkan ke kamar favorit"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
             android:clickable="true"
-            android:focusable="true">
+            android:focusable="true" />
 
-            <TextView
-                android:id="@+id/detail_favorite_heart"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="♡"
-                android:textColor="@color/bale_green"
-                android:textSize="30sp"
-                android:includeFontPadding="false" />
-        </FrameLayout>
     </FrameLayout>
 
+    <!-- Panel informasi kamar -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -78,6 +69,7 @@
             android:paddingEnd="24dp"
             android:paddingBottom="24dp">
 
+            <!-- Nama kamar dan informasi kapasitas -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -94,12 +86,14 @@
                     android:textColor="@color/bale_green"
                     android:textSize="30sp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="▯"
-                    android:textColor="@color/bale_green"
-                    android:textSize="16sp" />
+                <!-- Ikon tempat tidur -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_rooms"
+                    android:contentDescription="Tipe tempat tidur"
+                    android:scaleType="fitCenter"
+                    android:tint="@color/bale_green" />
 
                 <TextView
                     android:id="@+id/detail_bed_type"
@@ -130,6 +124,7 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
+            <!-- Harga kamar -->
             <TextView
                 android:id="@+id/detail_price"
                 android:layout_width="wrap_content"
@@ -141,6 +136,7 @@
                 android:textSize="27sp"
                 android:textStyle="italic" />
 
+            <!-- Pilihan periode harga -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -180,6 +176,7 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
+            <!-- Fasilitas kamar -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -193,10 +190,13 @@
                 android:id="@+id/detail_facilities_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
         </LinearLayout>
     </ScrollView>
 
+    <!-- Tombol reservasi -->
     <TextView
         android:id="@+id/reserve_button"
         android:layout_width="match_parent"
@@ -206,11 +206,12 @@
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
         android:background="@drawable/bg_reservation_button"
+        android:clickable="true"
+        android:focusable="true"
         android:fontFamily="@font/jost_medium"
         android:gravity="center"
         android:text="Reservasi Sekarang"
         android:textColor="@color/bale_green_dark"
-        android:textSize="16sp"
-        android:clickable="true"
-        android:focusable="true" />
+        android:textSize="16sp" />
+
 </LinearLayout>

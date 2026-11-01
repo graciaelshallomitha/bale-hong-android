@@ -1,10 +1,14 @@
 package com.example.balehong
 
+import android.view.View
 import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.ImageView
 import android.widget.Toast
+import android.content.res.ColorStateList
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.balehong.ui.book.BookFragment
@@ -40,6 +44,10 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             openHomePage()
         }
+
+        supportFragmentManager.addOnBackStackChangedListener {
+            updateBottomNavigationVisibility()
+        }
     }
 
     fun openHomePage() {
@@ -66,6 +74,10 @@ class MainActivity : AppCompatActivity() {
             )
             .addToBackStack("room_detail")
             .commit()
+
+        findViewById<View>(R.id.nav_home).post {
+            updateBottomNavigationVisibility()
+        }
     }
 
     private fun showRootFragment(
@@ -103,18 +115,44 @@ class MainActivity : AppCompatActivity() {
             val nav = findViewById<LinearLayout>(id)
             val active = destinations[index] == destination
 
+            val color = getColor(
+                if (active) R.color.gold else R.color.white
+            )
+
             for (i in 0 until nav.childCount) {
                 val child = nav.getChildAt(i)
 
-                if (child is TextView) {
-                    child.setTextColor(
-                        getColor(
-                            if (active) R.color.gold
-                            else R.color.white
+                when (child) {
+                    is TextView -> {
+                        child.setTextColor(color)
+                    }
+
+                    is ImageView -> {
+                        ImageViewCompat.setImageTintList(
+                            child,
+                            ColorStateList.valueOf(color)
                         )
-                    )
+                    }
                 }
             }
+        }
+    }
+
+    private fun updateBottomNavigationVisibility() {
+        val isDetailPage =
+            supportFragmentManager.findFragmentById(
+                R.id.fragment_container
+            ) is RoomDetailFragment
+
+        val navHome = findViewById<LinearLayout>(R.id.nav_home)
+
+        // Ambil container yang menaungi semua item bottom navigation.
+        val bottomNavigation = navHome.parent as? View
+
+        bottomNavigation?.visibility = if (isDetailPage) {
+            View.GONE
+        } else {
+            View.VISIBLE
         }
     }
 }
