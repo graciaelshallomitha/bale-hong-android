@@ -16,6 +16,8 @@ import com.example.balehong.ui.detail.RoomDetailFragment
 import com.example.balehong.ui.favorite.FavoriteFragment
 import com.example.balehong.ui.home.HomeFragment
 import com.example.balehong.ui.rooms.RoomsFragment
+import com.example.balehong.ui.review.ReviewFragment
+import com.example.balehong.ui.review.AddReviewFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -31,11 +33,7 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<LinearLayout>(R.id.nav_review)
             .setOnClickListener {
-                Toast.makeText(
-                    this,
-                    "Halaman Review belum dihubungkan.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                openReviewPage()
             }
 
         findViewById<LinearLayout>(R.id.nav_book)
@@ -78,6 +76,20 @@ class MainActivity : AppCompatActivity() {
         findViewById<View>(R.id.nav_home).post {
             updateBottomNavigationVisibility()
         }
+    }
+
+    fun openReviewPage() {
+        showRootFragment(ReviewFragment(), "review")
+    }
+
+    fun openAddReviewPage() {
+        supportFragmentManager.beginTransaction()
+            .replace(
+                R.id.fragment_container,
+                AddReviewFragment()
+            )
+            .addToBackStack("add_review")
+            .commit()
     }
 
     private fun showRootFragment(
