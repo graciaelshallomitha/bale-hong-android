@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Gravity
 import android.widget.ImageView
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -21,7 +23,7 @@ class RoomDetailFragment : Fragment() {
     private var selectedPeriod: PricePeriod = PricePeriod.DAILY
 
     private lateinit var room: Room
-    private lateinit var favoriteIcon: TextView
+    private lateinit var favoriteIcon: ImageButton
     private lateinit var priceText: TextView
     private lateinit var dailyChip: TextView
     private lateinit var weeklyChip: TextView
@@ -127,11 +129,15 @@ class RoomDetailFragment : Fragment() {
                 (activity as? MainActivity)?.openBookPage()
             }
 
+
+
         // Menampilkan fasilitas kamar
-        val facilitiesContainer =
-            view.findViewById<LinearLayout>(
-                R.id.detail_facilities_container
-            )
+        val facilitiesContainer = view.findViewById<LinearLayout>(
+            R.id.detail_facilities_container
+        )
+
+        // Bersihkan container sebelum rendering
+        facilitiesContainer.removeAllViews()
 
         var currentRow = newFacilityRow()
         facilitiesContainer.addView(currentRow)
@@ -144,36 +150,74 @@ class RoomDetailFragment : Fragment() {
                 facilitiesContainer.addView(currentRow)
             }
 
-            val chip = TextView(requireContext()).apply {
-                text = facility
-                setTextColor(
-                    resources.getColor(R.color.white, null)
-                )
-                textSize = 12f
-                setPadding(
-                    dp(12),
-                    dp(8),
-                    dp(12),
-                    dp(8)
-                )
-                background = resources.getDrawable(
-                    R.drawable.bg_facility_chip,
-                    null
-                )
-                isSingleLine = true
+            // Menentukan ikon berdasarkan nama fasilitas
+            val iconRes = when (facility) {
+                "Token" -> R.drawable.ic_token
+                "Meja Kursi" -> R.drawable.ic_rooms
+                "AC" -> R.drawable.ic_ac
+                "TV" -> R.drawable.ic_tv
+                "Water Heater" -> R.drawable.ic_water_heater
+                "Closet Duduk" -> R.drawable.ic_toilet
+                "Lemari" -> R.drawable.ic_wardrobe
+                else -> null
             }
 
+            // Membuat chip fasilitas
+            val chip = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = android.view.Gravity.CENTER_VERTICAL
+                setBackgroundResource(R.drawable.bg_facility_chip)
+
+                setPadding(
+                    dp(10),
+                    dp(8),
+                    dp(10),
+                    dp(8)
+                )
+            }
+
+            // Menambahkan ikon
+            if (iconRes != null) {
+                val icon = ImageView(requireContext()).apply {
+                    layoutParams = LinearLayout.LayoutParams(
+                        dp(16),
+                        dp(16)
+                    )
+                    setImageResource(iconRes)
+                    setColorFilter(
+                        resources.getColor(R.color.white, null)
+                    )
+                    contentDescription = null
+                }
+
+                chip.addView(icon)
+            }
+
+            // Menambahkan teks
+            val label = TextView(requireContext()).apply {
+                text = facility
+                setTextColor(resources.getColor(R.color.white, null))
+                textSize = 12f
+                typeface = resources.getFont(R.font.jost_medium)
+                includeFontPadding = false
+
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    marginStart = if (iconRes != null) dp(6) else 0
+                }
+            }
+
+            chip.addView(label)
+
+            // Mengatur jarak antar-chip
             val params = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
-            )
-
-            params.setMargins(
-                0,
-                0,
-                dp(8),
-                dp(8)
-            )
+            ).apply {
+                setMargins(0, 0, dp(8), dp(8))
+            }
 
             currentRow.addView(chip, params)
         }
@@ -186,25 +230,20 @@ class RoomDetailFragment : Fragment() {
     private fun updateFavoriteIcon() {
         val isFavorite = RoomRepository.isFavorite(room.id)
 
-        favoriteIcon.text = if (isFavorite) "♥" else "♡"
-
-        favoriteIcon.setTextColor(
-            resources.getColor(
-                if (isFavorite) {
-                    R.color.favorite_red
-                } else {
-                    R.color.bale_green
-                },
-                null
-            )
+        favoriteIcon.setImageResource(
+            if (isFavorite) {
+                R.drawable.ic_favorite_filled
+            } else {
+                R.drawable.ic_favorite_outline
+            }
         )
 
-        view?.findViewById<View>(R.id.detail_favorite_button)
-            ?.contentDescription = if (isFavorite) {
-            "Hapus dari kamar favorit"
-        } else {
-            "Tambahkan ke kamar favorit"
-        }
+        favoriteIcon.contentDescription =
+            if (isFavorite) {
+                "Hapus dari kamar favorit"
+            } else {
+                "Tambahkan ke kamar favorit"
+            }
     }
 
     private fun updatePrice() {

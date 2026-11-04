@@ -10,6 +10,7 @@
     android:clickable="true"
     android:focusable="true">
 
+    <!-- ROOM IMAGE -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="190dp">
@@ -21,6 +22,7 @@
             android:scaleType="centerCrop"
             android:contentDescription="Foto kamar" />
 
+        <!-- FAVORITE BUTTON -->
         <FrameLayout
             android:id="@+id/favorite_button"
             android:layout_width="42dp"
@@ -32,18 +34,19 @@
             android:focusable="true"
             android:foreground="?attr/selectableItemBackgroundBorderless">
 
-            <TextView
+            <ImageView
                 android:id="@+id/favorite_heart"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="♡"
-                android:textColor="@color/bale_green"
-                android:textSize="30sp"
-                android:includeFontPadding="false" />
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_favorite_outline"
+                android:contentDescription="Favorit" />
+
         </FrameLayout>
     </FrameLayout>
 
+    <!-- ROOM INFORMATION -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="58dp"
@@ -64,12 +67,14 @@
             android:textSize="22sp"
             android:maxLines="1" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="▯"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+        <!-- BED ICON -->
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_bed"
+            android:scaleType="fitCenter"
+            android:tint="@color/white"
+            android:contentDescription="Jenis tempat tidur" />
 
         <TextView
             android:id="@+id/room_bed_type"
@@ -83,12 +88,14 @@
             android:textSize="12sp"
             android:maxLines="1" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="♙"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
+        <!-- CAPACITY ICON -->
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_person"
+            android:scaleType="fitCenter"
+            android:tint="@color/white"
+            android:contentDescription="Kapasitas kamar" />
 
         <TextView
             android:id="@+id/room_capacity"
@@ -99,5 +106,6 @@
             android:text="1"
             android:textColor="@color/white"
             android:textSize="12sp" />
+
     </LinearLayout>
 </LinearLayout>

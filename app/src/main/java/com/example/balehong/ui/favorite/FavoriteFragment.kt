@@ -65,9 +65,15 @@ class FavoriteFragment : Fragment() {
     }
 
     private fun updateFavoriteIcon(card: View, roomId: String) {
-        val heart = card.findViewById<TextView>(R.id.favorite_heart)
+        val heart = card.findViewById<ImageView>(R.id.favorite_heart)
         val favorite = RoomRepository.isFavorite(roomId)
-        heart.text = if (favorite) "♥" else "♡"
-        heart.setTextColor(resources.getColor(if (favorite) R.color.favorite_red else R.color.bale_green, null))
+
+        heart.setImageResource(
+            if (favorite) {
+                R.drawable.ic_favorite_filled
+            } else {
+                R.drawable.ic_favorite_outline
+            }
+        )
     }
 }
