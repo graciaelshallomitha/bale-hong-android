@@ -9,7 +9,7 @@ import com.example.balehong.R
 import com.example.balehong.data.Review
 
 class ReviewAdapter(
-    private val reviews: List<Review>
+    private var reviews: List<Review>
 ) : RecyclerView.Adapter<ReviewAdapter.ReviewViewHolder>() {
 
     class ReviewViewHolder(itemView: View) :
@@ -51,5 +51,10 @@ class ReviewAdapter(
 
     override fun getItemCount(): Int {
         return reviews.size
+    }
+
+    fun updateReviews(newReviews: List<Review>) {
+        reviews = newReviews
+        notifyDataSetChanged()
     }
 }

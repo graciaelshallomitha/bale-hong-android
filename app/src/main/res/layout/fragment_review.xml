@@ -9,9 +9,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingStart="24dp"
+        android:paddingStart="16dp"
         android:paddingTop="24dp"
-        android:paddingEnd="24dp">
+        android:paddingEnd="16dp">
 
         <!-- Judul halaman -->
         <TextView
@@ -24,60 +24,58 @@
             android:textSize="24sp"
             android:textStyle="normal" />
 
-        <!-- Overall rating -->
+        <!-- Overall Rating -->
         <LinearLayout
             android:id="@+id/rating_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="68dp"
-            android:orientation="vertical"
+            android:layout_height="82dp"
+            android:orientation="horizontal"
             android:gravity="center_vertical"
             android:background="@drawable/bg_review_rating"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
             android:paddingTop="8dp"
             android:paddingBottom="8dp">
 
-            <!-- Stars, average rating, and total reviews -->
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Rating Stars -->
+            <TextView
+                android:id="@+id/overall_stars"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="★★★★★"
+                android:textColor="#E1B45B"
+                android:textSize="42sp"
+                android:fontFamily="sans"
+                android:includeFontPadding="false" />
+
+            <!-- Rating Information -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="bottom">
 
-                <!-- Rating stars -->
-                <TextView
-                    android:id="@+id/overall_stars"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="★★★★★"
-                    android:textColor="#E1B45B"
-                    android:textSize="38sp"
-                    android:fontFamily="sans"
-                    android:includeFontPadding="false" />
-
-                <!-- Average rating -->
+                <!-- Average Rating -->
                 <TextView
                     android:id="@+id/overall_rating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
                     android:text="5.0"
                     android:textColor="#E1B45B"
-                    android:textSize="34sp"
-                    android:fontFamily="@font/jost_medium"
-                    android:textStyle="italic"
+                    android:textSize="42sp"
+                    android:fontFamily="@font/crimson_pro_regular"
                     android:includeFontPadding="false" />
 
-                <!-- Total reviews -->
+                <!-- Total Reviews -->
                 <TextView
                     android:id="@+id/total_reviews"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="5dp"
                     android:text="/ 4 Ulasan"
                     android:textColor="#D4CCCC"
-                    android:textSize="10sp"
+                    android:textSize="14sp"
                     android:fontFamily="@font/jost_light"
                     android:includeFontPadding="false" />
 

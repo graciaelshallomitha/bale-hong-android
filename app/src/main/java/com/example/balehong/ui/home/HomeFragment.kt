@@ -23,6 +23,7 @@ class HomeFragment : Fragment() {
             container,
             false
         )
+
         return binding.root
     }
 
@@ -37,25 +38,42 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupNavigation() {
+
+        // Shortcut Rooms
         binding.shortcutRooms.setOnClickListener {
             (activity as? MainActivity)?.openRoomsPage()
         }
 
+        // Shortcut Review
+        binding.shortcutReview.setOnClickListener {
+            (activity as? MainActivity)?.openReviewPage()
+        }
+
+        // Shortcut Favorite
         binding.shortcutFavorite.setOnClickListener {
             (activity as? MainActivity)?.openFavoritePage()
         }
 
+        // Shortcut Booking
+        binding.shortcutBooking.setOnClickListener {
+            (activity as? MainActivity)?.openBookPage()
+        }
+
+        // Action All Rooms
         binding.actionAllRooms.setOnClickListener {
             (activity as? MainActivity)?.openRoomsPage()
         }
     }
 
     private fun setupRoomCards() {
+
+        // Signature Room
         binding.cardSignature.setOnClickListener {
             (activity as? MainActivity)
                 ?.openRoomDetail("signature")
         }
 
+        // Deluxe Room
         binding.cardDeluxe.setOnClickListener {
             (activity as? MainActivity)
                 ?.openRoomDetail("deluxe")

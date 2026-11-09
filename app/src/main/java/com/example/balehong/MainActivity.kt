@@ -5,12 +5,13 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.ImageView
-import android.widget.Toast
 import android.content.res.ColorStateList
+
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+
 import com.example.balehong.ui.book.BookFragment
 import com.example.balehong.ui.detail.RoomDetailFragment
 import com.example.balehong.ui.favorite.FavoriteFragment
@@ -25,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // Bottom Navigation
         findViewById<LinearLayout>(R.id.nav_home)
             .setOnClickListener { openHomePage() }
 
@@ -32,13 +34,12 @@ class MainActivity : AppCompatActivity() {
             .setOnClickListener { openRoomsPage() }
 
         findViewById<LinearLayout>(R.id.nav_review)
-            .setOnClickListener {
-                openReviewPage()
-            }
+            .setOnClickListener { openReviewPage() }
 
         findViewById<LinearLayout>(R.id.nav_book)
             .setOnClickListener { openBookPage() }
 
+        // Halaman awal aplikasi
         if (savedInstanceState == null) {
             openHomePage()
         }
@@ -47,6 +48,10 @@ class MainActivity : AppCompatActivity() {
             updateBottomNavigationVisibility()
         }
     }
+
+    // =========================
+    // ROOT NAVIGATION
+    // =========================
 
     fun openHomePage() {
         showRootFragment(HomeFragment(), "home")
@@ -60,9 +65,17 @@ class MainActivity : AppCompatActivity() {
         showRootFragment(FavoriteFragment(), "favorite")
     }
 
+    fun openReviewPage() {
+        showRootFragment(ReviewFragment(), "review")
+    }
+
     fun openBookPage() {
         showRootFragment(BookFragment(), "book")
     }
+
+    // =========================
+    // DETAIL NAVIGATION
+    // =========================
 
     fun openRoomDetail(roomId: String) {
         supportFragmentManager.beginTransaction()
@@ -78,10 +91,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun openReviewPage() {
-        showRootFragment(ReviewFragment(), "review")
-    }
-
     fun openAddReviewPage() {
         supportFragmentManager.beginTransaction()
             .replace(
@@ -91,6 +100,10 @@ class MainActivity : AppCompatActivity() {
             .addToBackStack("add_review")
             .commit()
     }
+
+    // =========================
+    // FRAGMENT MANAGEMENT
+    // =========================
 
     private fun showRootFragment(
         fragment: Fragment,
@@ -108,7 +121,12 @@ class MainActivity : AppCompatActivity() {
         updateNavigationState(destination)
     }
 
+    // =========================
+    // BOTTOM NAVIGATION STATE
+    // =========================
+
     private fun updateNavigationState(destination: String) {
+
         val navIds = listOf(
             R.id.nav_home,
             R.id.nav_rooms,
@@ -124,11 +142,13 @@ class MainActivity : AppCompatActivity() {
         )
 
         navIds.forEachIndexed { index, id ->
+
             val nav = findViewById<LinearLayout>(id)
             val active = destinations[index] == destination
 
             val color = getColor(
-                if (active) R.color.gold else R.color.white
+                if (active) R.color.gold
+                else R.color.white
             )
 
             for (i in 0 until nav.childCount) {
@@ -150,7 +170,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // =========================
+    // BOTTOM NAVIGATION VISIBILITY
+    // =========================
+
     private fun updateBottomNavigationVisibility() {
+
         val isDetailPage =
             supportFragmentManager.findFragmentById(
                 R.id.fragment_container
@@ -158,7 +183,7 @@ class MainActivity : AppCompatActivity() {
 
         val navHome = findViewById<LinearLayout>(R.id.nav_home)
 
-        // Ambil container yang menaungi semua item bottom navigation.
+        // Container yang menaungi semua item bottom navigation
         val bottomNavigation = navHome.parent as? View
 
         bottomNavigation?.visibility = if (isDetailPage) {

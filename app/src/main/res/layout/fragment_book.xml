@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAF8F1"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Heading -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Book with us"
+            android:textColor="#34443C"
+            android:textSize="24sp"
+            android:fontFamily="@font/crimson_pro_medium" />
+
+        <!-- Description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Lengkapi formular untuk melanjutkan reservasi melalui WhatsApp."
+            android:textColor="#29332E"
+            android:textSize="15sp"
+            android:fontFamily="@font/jost_light_italic" />
+
+        <!-- Nama -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Nama"
+            android:textColor="#34443C"
+            android:textSize="16sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <EditText
+            android:id="@+id/input_booking_name"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_review_input"
+            android:fontFamily="@font/jost_light"
+            android:hint="Masukkan nama"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="12dp"
+            android:textColor="#29332E"
+            android:textColorHint="#A9A9A9"
+            android:textSize="14sp" />
+
+        <!-- Tipe Kamar -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Tipe Kamar"
+            android:textColor="#34443C"
+            android:textSize="16sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <Spinner
+            android:id="@+id/spinner_room_type"
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_booking_spinner"
+            android:paddingStart="12dp"
+            android:paddingEnd="36dp"
+            android:spinnerMode="dropdown" />
+
+        <!-- Tanggal Check-in dan Check-out -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <!-- Check-in -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Check-in"
+                    android:textColor="#34443C"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/crimson_pro_regular" />
+
+                <LinearLayout
+                    android:id="@+id/field_check_in"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_review_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp">
+
+                    <TextView
+                        android:id="@+id/text_check_in"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/jost_light"
+                        android:hint="Pilih tanggal"
+                        android:textColor="#29332E"
+                        android:textColorHint="#A9A9A9"
+                        android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar_range"
+                        android:contentDescription="Pilih tanggal check-in" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <!-- Check-out -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Check-out"
+                    android:textColor="#34443C"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/crimson_pro_regular" />
+
+                <LinearLayout
+                    android:id="@+id/field_check_out"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_review_input"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp">
+
+                    <TextView
+                        android:id="@+id/text_check_out"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/jost_light"
+                        android:hint="Pilih tanggal"
+                        android:textColor="#29332E"
+                        android:textColorHint="#A9A9A9"
+                        android:textSize="12sp" />
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_calendar_range"
+                        android:contentDescription="Pilih tanggal check-out" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Pertanyaan Tambahan -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Pertanyaan Tambahan"
+            android:textColor="#34443C"
+            android:textSize="16sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <EditText
+            android:id="@+id/input_booking_question"
+            android:layout_width="match_parent"
+            android:layout_height="76dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_review_input"
+            android:fontFamily="@font/jost_light"
+            android:gravity="top"
+            android:hint="Tuliskan pertanyaan jika ada"
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:textColor="#29332E"
+            android:textColorHint="#A9A9A9"
+            android:textSize="14sp" />
+
+        <!-- Submit Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_submit_booking"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="43dp"
+            android:background="@drawable/bg_submit_review"
+            android:backgroundTint="@null"
+            android:stateListAnimator="@null"
+            android:fontFamily="@font/jost_medium"
+            android:text="Ajukan Reservasi"
+            android:textAllCaps="false"
+            android:textColor="#34443C"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</ScrollView>

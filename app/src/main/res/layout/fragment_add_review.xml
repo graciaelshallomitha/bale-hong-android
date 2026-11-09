@@ -1,6 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FAF8F1"
+    android:fillViewport="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Page Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tambah Review"
+            android:textColor="#34443C"
+            android:textSize="24sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <!-- Rating Stars -->
+        <LinearLayout
+            android:id="@+id/rating_stars_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="32dp">
+
+        </LinearLayout>
+
+        <!-- Name Label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Nama"
+            android:textColor="#29332E"
+            android:textSize="18sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <!-- Name Input -->
+        <EditText
+            android:id="@+id/input_review_name"
+            android:layout_width="364dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_review_input"
+            android:fontFamily="@font/jost_light"
+            android:hint="Masukkan nama"
+            android:inputType="textPersonName"
+            android:paddingHorizontal="12dp"
+            android:textColor="#29332E"
+            android:textColorHint="#A9A9A9"
+            android:textSize="14sp" />
+
+        <!-- Review Label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Review"
+            android:textColor="#29332E"
+            android:textSize="18sp"
+            android:fontFamily="@font/crimson_pro_regular" />
+
+        <!-- Review Input -->
+        <EditText
+            android:id="@+id/input_review_message"
+            android:layout_width="364dp"
+            android:layout_height="76dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_review_input"
+            android:fontFamily="@font/jost_light"
+            android:gravity="top|start"
+            android:hint="Tuliskan pengalaman Anda..."
+            android:inputType="textMultiLine|textCapSentences"
+            android:padding="12dp"
+            android:textColor="#29332E"
+            android:textColorHint="#A9A9A9"
+            android:textSize="14sp" />
+
+        <!-- Submit Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_submit_review"
+            android:layout_width="365dp"
+            android:layout_height="46dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="43dp"
+            android:background="@drawable/bg_submit_review"
+            android:backgroundTint="@null"
+            android:fontFamily="@font/jost_medium"
+            android:text="Tambah Review"
+            android:textAllCaps="false"
+            android:textColor="#34443C"
+            android:textSize="16sp"
+            android:stateListAnimator="@null" />
+
+    </LinearLayout>
+
+</ScrollView>

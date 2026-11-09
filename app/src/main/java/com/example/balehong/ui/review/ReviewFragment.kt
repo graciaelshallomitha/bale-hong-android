@@ -83,7 +83,9 @@ class ReviewFragment : Fragment() {
         super.onResume()
 
         if (::reviewAdapter.isInitialized) {
-            reviewAdapter.notifyDataSetChanged()
+            reviewAdapter.updateReviews(
+                ReviewRepository.getReviews()
+            )
             updateOverallRating()
         }
     }
