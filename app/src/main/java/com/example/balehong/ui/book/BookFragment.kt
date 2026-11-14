@@ -20,12 +20,16 @@ import android.content.Intent
 import android.net.Uri
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import androidx.fragment.app.activityViewModels
+import android.text.Editable
+import android.text.TextWatcher
 class BookFragment : Fragment() {
 
     companion object {
         private const val WHATSAPP_NUMBER = "628989898989"
     }
 
+    private val viewModel: BookViewModel by activityViewModels()
     private var _binding: FragmentBookBinding? = null
     private val binding get() = _binding!!
 
@@ -48,8 +52,10 @@ class BookFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRoomTypeDropdown()
+        restoreFormData()
         setupDatePickers()
         setupSubmitButton()
+        setupFormListeners()
     }
 
     private fun setupRoomTypeDropdown() {
@@ -156,6 +162,8 @@ class BookFragment : Fragment() {
                     }
 
                     checkInDate = selectedDate
+                    viewModel.checkInDate =
+                        dateFormatter.format(selectedDate.time)
                     binding.textCheckIn.text =
                         dateFormatter.format(selectedDate.time)
 
@@ -172,6 +180,8 @@ class BookFragment : Fragment() {
                     }
 
                     checkOutDate = selectedDate
+                    viewModel.checkOutDate =
+                        dateFormatter.format(selectedDate.time)
                     binding.textCheckOut.text =
                         dateFormatter.format(selectedDate.time)
                 }
@@ -290,4 +300,103 @@ class BookFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+    private fun restoreFormData() {
+        binding.inputBookingName.setText(viewModel.name)
+
+        binding.spinnerRoomType.setSelection(viewModel.roomType)
+
+        binding.textCheckIn.text =
+            viewModel.checkInDate.ifEmpty { "Pilih tanggal" }
+
+        binding.textCheckOut.text =
+            viewModel.checkOutDate.ifEmpty { "Pilih tanggal" }
+
+        binding.inputBookingQuestion.setText(
+            viewModel.additionalQuestion
+        )
+
+        checkInDate = parseDate(viewModel.checkInDate)
+        checkOutDate = parseDate(viewModel.checkOutDate)
+    }
+
+    private fun parseDate(date: String): Calendar? {
+        if (date.isEmpty()) return null
+
+        val parsedDate = dateFormatter.parse(date) ?: return null
+
+        return Calendar.getInstance().apply {
+            time = parsedDate
+        }
+    }
+
+    private fun saveFormData() {
+        viewModel.name =
+            binding.inputBookingName.text.toString()
+
+        viewModel.roomType =
+            binding.spinnerRoomType.selectedItemPosition
+
+        viewModel.checkInDate =
+            checkInDate?.let { dateFormatter.format(it.time) } ?: ""
+
+        viewModel.checkOutDate =
+            checkOutDate?.let { dateFormatter.format(it.time) } ?: ""
+
+        viewModel.additionalQuestion =
+            binding.inputBookingQuestion.text.toString()
+    }
+
+    private fun setupFormListeners() {
+
+        binding.inputBookingName.addTextChangedListener(
+            object : TextWatcher {
+                override fun beforeTextChanged(
+                    s: CharSequence?, start: Int, count: Int, after: Int
+                ) {}
+
+                override fun onTextChanged(
+                    s: CharSequence?, start: Int, before: Int, count: Int
+                ) {
+                    viewModel.name = s.toString()
+                }
+
+                override fun afterTextChanged(s: Editable?) {}
+            }
+        )
+
+        binding.inputBookingQuestion.addTextChangedListener(
+            object : TextWatcher {
+                override fun beforeTextChanged(
+                    s: CharSequence?, start: Int, count: Int, after: Int
+                ) {}
+
+                override fun onTextChanged(
+                    s: CharSequence?, start: Int, before: Int, count: Int
+                ) {
+                    viewModel.additionalQuestion = s.toString()
+                }
+
+                override fun afterTextChanged(s: Editable?) {}
+            }
+        )
+
+        binding.spinnerRoomType.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    viewModel.roomType = position
+                }
+
+                override fun onNothingSelected(
+                    parent: android.widget.AdapterView<*>?
+                ) {}
+            }
+    }
+
 }
