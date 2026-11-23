@@ -5,7 +5,10 @@ import androidx.lifecycle.ViewModel
 class BookViewModel : ViewModel() {
 
     var name: String = ""
-    var roomType: Int = 0
+
+    /** ID kamar yang dipilih (dari API); null berarti belum memilih. */
+    var selectedRoomId: Int? = null
+
     var checkInDate: String = ""
     var checkOutDate: String = ""
     var additionalQuestion: String = ""

@@ -21,15 +21,19 @@ import android.net.Uri
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import androidx.fragment.app.activityViewModels
+import com.example.balehong.data.Room
+import com.example.balehong.ui.CatalogViewModel
+import com.example.balehong.ui.common.UiState
+import com.example.balehong.ui.common.collectWhenStarted
 import android.text.Editable
 import android.text.TextWatcher
 class BookFragment : Fragment() {
 
-    companion object {
-        private const val WHATSAPP_NUMBER = "628989898989"
-    }
-
     private val viewModel: BookViewModel by activityViewModels()
+    private val catalog: CatalogViewModel by activityViewModels()
+
+    /** Daftar kamar dari API yang sedang menjadi isi dropdown (indeks dropdown = indeks + 1). */
+    private var rooms: List<Room> = emptyList()
     private var _binding: FragmentBookBinding? = null
     private val binding get() = _binding!!
 
@@ -53,18 +57,29 @@ class BookFragment : Fragment() {
 
         setupRoomTypeDropdown()
         restoreFormData()
+        catalog.retryRoomsIfFailed()
+
+        collectWhenStarted {
+            catalog.rooms.collect { state ->
+                when (state) {
+                    is UiState.Success -> {
+                        rooms = state.data
+                        setupRoomTypeDropdown()
+                    }
+                    is UiState.Error -> Toast.makeText(
+                        requireContext(), state.message, Toast.LENGTH_LONG
+                    ).show()
+                    UiState.Loading -> Unit
+                }
+            }
+        }
         setupDatePickers()
         setupSubmitButton()
         setupFormListeners()
     }
 
     private fun setupRoomTypeDropdown() {
-        val roomTypes = listOf(
-            "Pilih tipe kamar",
-            "Signature",
-            "Deluxe",
-            "Double Deluxe"
-        )
+        val roomTypes = listOf("Pilih tipe kamar") + rooms.map { it.name }
 
         val adapter = object : ArrayAdapter<String>(
             requireContext(),
@@ -117,6 +132,24 @@ class BookFragment : Fragment() {
         }
 
         binding.spinnerRoomType.adapter = adapter
+
+        // Pulihkan pilihan SEBELUM listener dipasang agar pilihan tidak tertimpa posisi 0.
+        val selectedIndex = rooms.indexOfFirst { it.id == viewModel.selectedRoomId }
+        binding.spinnerRoomType.setSelection(if (selectedIndex >= 0) selectedIndex + 1 else 0, false)
+
+        binding.spinnerRoomType.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    viewModel.selectedRoomId = rooms.getOrNull(position - 1)?.id
+                }
+
+                override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
+            }
     }
 
     private fun setupDatePickers() {
@@ -215,11 +248,7 @@ class BookFragment : Fragment() {
         val selectedRoomType =
             binding.spinnerRoomType.selectedItemPosition
 
-        val roomType = if (selectedRoomType > 0) {
-            binding.spinnerRoomType.selectedItem.toString()
-        } else {
-            null
-        }
+        val roomType = rooms.getOrNull(selectedRoomType - 1)?.name
 
         val checkIn = checkInDate?.let {
             dateFormatter.format(it.time)
@@ -237,6 +266,18 @@ class BookFragment : Fragment() {
         if (name.isEmpty()) {
             binding.inputBookingName.error = "Nama wajib diisi"
             binding.inputBookingName.requestFocus()
+            return
+        }
+
+        // Nomor WhatsApp pengelola berasal dari profil brand di backend.
+        val whatsappNumber = catalog.contactNumber.value
+        if (whatsappNumber == null) {
+            catalog.loadContactNumber()
+            Toast.makeText(
+                requireContext(),
+                "Nomor WhatsApp pengelola belum tersedia. Periksa koneksi lalu coba lagi.",
+                Toast.LENGTH_LONG
+            ).show()
             return
         }
 
@@ -278,7 +319,7 @@ class BookFragment : Fragment() {
 
         // Membuka WhatsApp
         val whatsappUrl =
-            "https://wa.me/$WHATSAPP_NUMBER?text=$encodedMessage"
+            "https://wa.me/$whatsappNumber?text=$encodedMessage"
 
         val intent = Intent(
             Intent.ACTION_VIEW,
@@ -303,8 +344,6 @@ class BookFragment : Fragment() {
 
     private fun restoreFormData() {
         binding.inputBookingName.setText(viewModel.name)
-
-        binding.spinnerRoomType.setSelection(viewModel.roomType)
 
         binding.textCheckIn.text =
             viewModel.checkInDate.ifEmpty { "Pilih tanggal" }
@@ -334,8 +373,8 @@ class BookFragment : Fragment() {
         viewModel.name =
             binding.inputBookingName.text.toString()
 
-        viewModel.roomType =
-            binding.spinnerRoomType.selectedItemPosition
+        viewModel.selectedRoomId =
+            rooms.getOrNull(binding.spinnerRoomType.selectedItemPosition - 1)?.id
 
         viewModel.checkInDate =
             checkInDate?.let { dateFormatter.format(it.time) } ?: ""
@@ -381,22 +420,6 @@ class BookFragment : Fragment() {
             }
         )
 
-        binding.spinnerRoomType.onItemSelectedListener =
-            object : android.widget.AdapterView.OnItemSelectedListener {
-
-                override fun onItemSelected(
-                    parent: android.widget.AdapterView<*>?,
-                    view: View?,
-                    position: Int,
-                    id: Long
-                ) {
-                    viewModel.roomType = position
-                }
-
-                override fun onNothingSelected(
-                    parent: android.widget.AdapterView<*>?
-                ) {}
-            }
     }
 
 }

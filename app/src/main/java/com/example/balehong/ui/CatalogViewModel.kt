@@ -1,0 +1,71 @@
+package com.example.balehong.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.balehong.data.BaleHongRepository
+import com.example.balehong.data.Room
+import com.example.balehong.data.Rule
+import com.example.balehong.ui.common.UiState
+import com.example.balehong.ui.common.toUiState
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/**
+ * Data katalog yang dipakai beberapa layar (Home, Rooms, Favorite, Book).
+ * Di-scope ke Activity sehingga data dimuat sekali dan tidak diunduh ulang
+ * setiap pengguna berpindah halaman.
+ */
+class CatalogViewModel : ViewModel() {
+
+    private val repository = BaleHongRepository()
+
+    private val _rooms = MutableStateFlow<UiState<List<Room>>>(UiState.Loading)
+    val rooms: StateFlow<UiState<List<Room>>> = _rooms.asStateFlow()
+
+    private val _sharedFacilities = MutableStateFlow<UiState<List<String>>>(UiState.Loading)
+    val sharedFacilities: StateFlow<UiState<List<String>>> = _sharedFacilities.asStateFlow()
+
+    private val _rules = MutableStateFlow<UiState<List<Rule>>>(UiState.Loading)
+    val rules: StateFlow<UiState<List<Rule>>> = _rules.asStateFlow()
+
+    /** Nomor WhatsApp pengelola (format internasional); null bila belum tersedia. */
+    private val _contactNumber = MutableStateFlow<String?>(null)
+    val contactNumber: StateFlow<String?> = _contactNumber.asStateFlow()
+
+    init {
+        loadRooms()
+        loadSharedFacilities()
+        loadRules()
+        loadContactNumber()
+    }
+
+    fun loadRooms() {
+        _rooms.value = UiState.Loading
+        viewModelScope.launch { _rooms.value = repository.getRooms().toUiState() }
+    }
+
+    /** Dipakai halaman yang butuh daftar kamar: hanya memuat ulang bila sebelumnya gagal. */
+    fun retryRoomsIfFailed() {
+        if (_rooms.value is UiState.Error) loadRooms()
+    }
+
+    fun loadSharedFacilities() {
+        _sharedFacilities.value = UiState.Loading
+        viewModelScope.launch {
+            _sharedFacilities.value = repository.getSharedFacilities().toUiState()
+        }
+    }
+
+    fun loadRules() {
+        _rules.value = UiState.Loading
+        viewModelScope.launch { _rules.value = repository.getRules().toUiState() }
+    }
+
+    fun loadContactNumber() {
+        viewModelScope.launch {
+            repository.getContactNumber().onSuccess { _contactNumber.value = it }
+        }
+    }
+}

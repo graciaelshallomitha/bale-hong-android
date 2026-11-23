@@ -9,12 +9,16 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.example.balehong.MainActivity
 import com.example.balehong.R
-import com.example.balehong.data.ReviewRepository
+import com.example.balehong.ui.common.collectWhenStarted
 
 class AddReviewFragment : Fragment() {
 
+    private val viewModel: ReviewViewModel by activityViewModels()
+
+    private lateinit var submitButton: View
     private lateinit var nameInput: EditText
     private lateinit var messageInput: EditText
     private lateinit var ratingContainer: LinearLayout
@@ -44,10 +48,15 @@ class AddReviewFragment : Fragment() {
 
         setupRatingStars()
 
-        view.findViewById<View>(R.id.btn_submit_review)
-            .setOnClickListener {
-                submitReview()
-            }
+        submitButton = view.findViewById(R.id.btn_submit_review)
+        submitButton.setOnClickListener { submitReview() }
+
+        // Hasil lama (mis. dari kirim yang selesai saat halaman ini tertutup) tidak boleh terbawa.
+        if (viewModel.submitState.value !is SubmitState.Submitting) viewModel.consumeSubmitResult()
+
+        collectWhenStarted {
+            viewModel.submitState.collect { handleSubmitState(it) }
+        }
     }
 
     private fun setupRatingStars() {
@@ -103,23 +112,31 @@ class AddReviewFragment : Fragment() {
                 messageInput.requestFocus()
             }
 
-            else -> {
-                ReviewRepository.addReview(
-                    name = name,
-                    message = message,
-                    rating = selectedRating
-                )
+            else -> viewModel.submitReview(name, message, selectedRating)
+        }
+    }
 
-                Toast.makeText(
-                    requireContext(),
-                    "Review berhasil ditambahkan",
-                    Toast.LENGTH_SHORT
-                ).show()
+    private fun handleSubmitState(state: SubmitState) {
+        // Tombol dinonaktifkan selama request berjalan agar ulasan tidak terkirim ganda.
+        val submitting = state is SubmitState.Submitting
+        submitButton.isEnabled = !submitting
+        submitButton.alpha = if (submitting) 0.5f else 1f
 
+        when (state) {
+            SubmitState.Success -> {
+                viewModel.consumeSubmitResult()
+                Toast.makeText(requireContext(), "Ulasan berhasil dikirim", Toast.LENGTH_SHORT).show()
                 (requireActivity() as MainActivity)
                     .onBackPressedDispatcher
                     .onBackPressed()
             }
+
+            is SubmitState.Failed -> {
+                viewModel.consumeSubmitResult()
+                Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+            }
+
+            else -> Unit
         }
     }
 }

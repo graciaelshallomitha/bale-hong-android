@@ -83,6 +83,18 @@
 
         </LinearLayout>
 
+        <!-- Status loading / error / kosong -->
+        <TextView
+            android:id="@+id/review_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:textColor="#34443C"
+            android:fontFamily="@font/jost_regular"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
         <!-- Daftar review -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/review_recycler_view"

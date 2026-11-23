@@ -241,6 +241,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="centerCrop"
+                    android:id="@+id/home_room1_image"
                     android:src="@drawable/room_signature"
                     android:contentDescription="Kamar Signature" />
 
@@ -250,6 +251,7 @@
                     android:paddingStart="12dp"
                     android:paddingTop="4dp"
                     android:paddingEnd="8dp"
+                    android:id="@+id/home_room1_name"
                     android:text="Signature"
                     android:textColor="#FFFFFF"
                     android:fontFamily="@font/crimson_pro_regular"
@@ -278,6 +280,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
+                        android:id="@+id/home_room1_bed"
                         android:text="Single Bed"
                         android:textColor="#E8EEE8"
                         android:fontFamily="@font/jost_light"
@@ -295,6 +298,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
+                        android:id="@+id/home_room1_capacity"
                         android:text="1"
                         android:textColor="#E8EEE8"
                         android:fontFamily="@font/jost_light"
@@ -321,6 +325,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
                     android:scaleType="centerCrop"
+                    android:id="@+id/home_room2_image"
                     android:src="@drawable/room_deluxe"
                     android:contentDescription="Kamar Deluxe" />
 
@@ -330,6 +335,7 @@
                     android:paddingStart="12dp"
                     android:paddingTop="4dp"
                     android:paddingEnd="8dp"
+                    android:id="@+id/home_room2_name"
                     android:text="Deluxe"
                     android:textColor="#FFFFFF"
                     android:fontFamily="@font/crimson_pro_regular"
@@ -357,6 +363,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="4dp"
+                        android:id="@+id/home_room2_bed"
                         android:text="Queen Size"
                         android:textColor="#E8EEE8"
                         android:fontFamily="@font/jost_light"
@@ -374,6 +381,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
+                        android:id="@+id/home_room2_capacity"
                         android:text="2"
                         android:textColor="#E8EEE8"
                         android:fontFamily="@font/jost_light"
@@ -384,360 +392,55 @@
 
         </LinearLayout>
 
+        <!-- ROOMS STATUS (loading / error) -->
+        <TextView
+            android:id="@+id/home_rooms_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:textColor="#34473D"
+            android:fontFamily="@font/jost_regular"
+            android:textSize="14sp"
+            android:visibility="gone" />
+
         <!-- FACILITIES -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
+            android:id="@+id/shared_facilities_title"
             android:text="Fasilitas Bersama"
             android:textColor="#34473D"
             android:fontFamily="@font/crimson_pro_regular"
             android:textSize="23sp" />
 
-        <!-- FACILITY ROW 1 -->
+        <!-- FASILITAS BERSAMA (dari API, kategori Umum) -->
         <LinearLayout
+            android:id="@+id/shared_facilities_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="horizontal">
-
-            <!-- LIVING ROOM -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_living"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="Ruang tamu" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="Ruang Tamu"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- WIFI -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_wifi"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="Wi-Fi" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="Wifi"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- KITCHEN -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_kitchen"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="Dapur bersama" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="Dapur Bersama"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- FACILITY ROW 2 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <!-- PARKING -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_parking"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="Tempat parkir" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="Tempat Parkir"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- CCTV -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_cctv"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="CCTV" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="CCTV"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- MOSQUE -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="34dp"
-                android:background="@drawable/bg_facility_chip"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:paddingStart="9dp"
-                android:paddingEnd="9dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:src="@drawable/ic_mosque"
-                    android:tint="#FFFFFF"
-                    android:contentDescription="Mushola" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:text="Mushola"
-                    android:textColor="#FFFFFF"
-                    android:fontFamily="@font/jost_medium"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-        </LinearLayout>
+            android:orientation="vertical" />
 
         <!-- RULES -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
+            android:id="@+id/rules_title"
             android:text="Peraturan"
             android:textColor="#34473D"
             android:fontFamily="@font/crimson_pro_regular"
             android:textSize="23sp" />
 
-        <!-- RULE 1 -->
+        <!-- PERATURAN (dari API) -->
         <LinearLayout
+            android:id="@+id/rules_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="•"
-                android:textColor="#86BCA0"
-                android:textSize="30sp"
-                android:includeFontPadding="true" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:text="Dilarang membawa hewan peliharaan."
-                android:textColor="#34473D"
-                android:fontFamily="@font/jost_regular"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:includeFontPadding="true" />
-        </LinearLayout>
-
-        <!-- RULE 2 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="•"
-                android:textColor="#86BCA0"
-                android:textSize="30sp"
-                android:includeFontPadding="true" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:text="Dilarang merokok di dalam kamar."
-                android:textColor="#34473D"
-                android:fontFamily="@font/jost_regular"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:includeFontPadding="true" />
-        </LinearLayout>
-
-        <!-- RULE 3 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="•"
-                android:textColor="#86BCA0"
-                android:textSize="30sp"
-                android:includeFontPadding="true" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:text="Dilarang merusak dan mengotori fasilitas."
-                android:textColor="#34473D"
-                android:fontFamily="@font/jost_regular"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:includeFontPadding="true" />
-        </LinearLayout>
-
-        <!-- RULE 4 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="•"
-                android:textColor="#86BCA0"
-                android:textSize="30sp"
-                android:includeFontPadding="true" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:text="Dilarang membawa tamu lawan jenis."
-                android:textColor="#34473D"
-                android:fontFamily="@font/jost_regular"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:includeFontPadding="true" />
-        </LinearLayout>
-
-        <!-- RULE 5 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-
-            <TextView
-                android:layout_width="22dp"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="•"
-                android:textColor="#86BCA0"
-                android:textSize="30sp"
-                android:includeFontPadding="true" />
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:layout_marginStart="3dp"
-                android:text="Dilarang membawa minuman keras, narkoba, dan barang ilegal."
-                android:textColor="#34473D"
-                android:fontFamily="@font/jost_regular"
-                android:textSize="14sp"
-                android:lineSpacingExtra="3dp"
-                android:includeFontPadding="true"
-                android:paddingBottom="4dp" />
-        </LinearLayout>
+            android:orientation="vertical" />
 
     </LinearLayout>
 </ScrollView>

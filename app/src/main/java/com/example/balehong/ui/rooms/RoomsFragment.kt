@@ -4,18 +4,25 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.example.balehong.MainActivity
 import com.example.balehong.R
+import com.example.balehong.data.FavoriteStore
 import com.example.balehong.data.Room
-import com.example.balehong.data.RoomRepository
+import com.example.balehong.ui.CatalogViewModel
+import com.example.balehong.ui.common.RoomCardBinder
+import com.example.balehong.ui.common.StatusView
+import com.example.balehong.ui.common.UiState
+import com.example.balehong.ui.common.collectWhenStarted
 
 class RoomsFragment : Fragment() {
+
+    private val catalog: CatalogViewModel by activityViewModels()
+
     private lateinit var roomList: LinearLayout
+    private lateinit var favorites: FavoriteStore
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -24,58 +31,40 @@ class RoomsFragment : Fragment() {
     ): View = inflater.inflate(R.layout.fragment_rooms, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         roomList = view.findViewById(R.id.room_list_container)
-        renderRooms()
-    }
+        favorites = FavoriteStore.get(requireContext())
 
-    override fun onResume() {
-        super.onResume()
-        if (::roomList.isInitialized) renderRooms()
-    }
+        catalog.retryRoomsIfFailed()
 
-    private fun renderRooms() {
-        roomList.removeAllViews()
-        RoomRepository.rooms.forEach { room ->
-            val card = layoutInflater.inflate(R.layout.item_room, roomList, false)
-            bindRoomCard(card, room)
-            roomList.addView(card)
+        collectWhenStarted {
+            catalog.rooms.collect { render(it) }
         }
     }
 
-    private fun bindRoomCard(card: View, room: Room) {
-        card.findViewById<ImageView>(R.id.room_image).setImageResource(room.imageResId)
-        card.findViewById<TextView>(R.id.room_name).text = room.name
-        card.findViewById<TextView>(R.id.room_bed_type).text = room.bedType
-        card.findViewById<TextView>(R.id.room_capacity).text = room.capacity.toString()
-        updateFavoriteIcon(card, room.id)
+    private fun render(state: UiState<List<Room>>) {
+        when (state) {
+            UiState.Loading -> StatusView.show(roomList, "Memuat daftar kamar…")
 
-        card.findViewById<FrameLayout>(R.id.favorite_button).setOnClickListener {
-            RoomRepository.toggleFavorite(room.id)
-            updateFavoriteIcon(card, room.id)
-        }
-        card.setOnClickListener {
-            (activity as? MainActivity)?.openRoomDetail(room.id)
-        }
-    }
+            is UiState.Error -> StatusView.show(roomList, state.message) { catalog.loadRooms() }
 
-    private fun updateFavoriteIcon(card: View, roomId: String) {
-        val heart = card.findViewById<ImageView>(R.id.favorite_heart)
-        val favorite = RoomRepository.isFavorite(roomId)
+            is UiState.Success -> {
+                roomList.removeAllViews()
 
-        heart.setImageResource(
-            if (favorite) {
-                R.drawable.ic_favorite_filled
-            } else {
-                R.drawable.ic_favorite_outline
+                if (state.data.isEmpty()) {
+                    StatusView.show(roomList, "Belum ada kamar yang tersedia.")
+                    return
+                }
+
+                state.data.forEach { room ->
+                    val card = layoutInflater.inflate(R.layout.item_room, roomList, false)
+                    RoomCardBinder.bind(card, room, favorites) { selected ->
+                        (activity as? MainActivity)?.openRoomDetail(selected.id)
+                    }
+                    roomList.addView(card)
+                }
             }
-        )
-
-        card.findViewById<FrameLayout>(R.id.favorite_button)
-            .contentDescription =
-            if (favorite) {
-                "Hapus dari kamar favorite"
-            } else {
-                "Tambahkan ke kamar favorite"
-            }
+        }
     }
 }

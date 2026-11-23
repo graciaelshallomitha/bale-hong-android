@@ -7,12 +7,14 @@ import android.widget.TextView
 import android.widget.ImageView
 import android.content.res.ColorStateList
 
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.ImageViewCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 
 import com.example.balehong.ui.book.BookFragment
+import com.example.balehong.ui.book.BookViewModel
 import com.example.balehong.ui.detail.RoomDetailFragment
 import com.example.balehong.ui.favorite.FavoriteFragment
 import com.example.balehong.ui.home.HomeFragment
@@ -21,6 +23,8 @@ import com.example.balehong.ui.review.ReviewFragment
 import com.example.balehong.ui.review.AddReviewFragment
 
 class MainActivity : AppCompatActivity() {
+
+    private val bookViewModel: BookViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,7 +73,9 @@ class MainActivity : AppCompatActivity() {
         showRootFragment(ReviewFragment(), "review")
     }
 
-    fun openBookPage() {
+    /** Bila roomId diberikan (mis. dari Detail Kamar), kamar itu langsung terpilih di formulir. */
+    fun openBookPage(roomId: Int? = null) {
+        if (roomId != null) bookViewModel.selectedRoomId = roomId
         showRootFragment(BookFragment(), "book")
     }
 
@@ -77,7 +83,7 @@ class MainActivity : AppCompatActivity() {
     // DETAIL NAVIGATION
     // =========================
 
-    fun openRoomDetail(roomId: String) {
+    fun openRoomDetail(roomId: Int) {
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_container,

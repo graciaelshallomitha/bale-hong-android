@@ -4,19 +4,27 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.example.balehong.MainActivity
 import com.example.balehong.R
+import com.example.balehong.data.FavoriteStore
 import com.example.balehong.data.Room
-import com.example.balehong.data.RoomRepository
+import com.example.balehong.ui.CatalogViewModel
+import com.example.balehong.ui.common.RoomCardBinder
+import com.example.balehong.ui.common.StatusView
+import com.example.balehong.ui.common.UiState
+import com.example.balehong.ui.common.collectWhenStarted
 
 class FavoriteFragment : Fragment() {
+
+    private val catalog: CatalogViewModel by activityViewModels()
+
     private lateinit var roomList: LinearLayout
     private lateinit var emptyState: TextView
+    private lateinit var store: FavoriteStore
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -25,55 +33,58 @@ class FavoriteFragment : Fragment() {
     ): View = inflater.inflate(R.layout.fragment_favorite, container, false)
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         roomList = view.findViewById(R.id.favorite_room_list)
         emptyState = view.findViewById(R.id.favorite_empty_state)
-        renderFavorites()
+        store = FavoriteStore.get(requireContext())
+
+        catalog.retryRoomsIfFailed()
+
+        collectWhenStarted {
+            catalog.rooms.collect { render(it) }
+        }
     }
 
-    override fun onResume() {
-        super.onResume()
-        if (::roomList.isInitialized) renderFavorites()
+    private fun render(state: UiState<List<Room>>) {
+        when (state) {
+            UiState.Loading -> {
+                emptyState.visibility = View.GONE
+                roomList.visibility = View.VISIBLE
+                StatusView.show(roomList, "Memuat kamar favorit…")
+            }
+
+            is UiState.Error -> {
+                emptyState.visibility = View.GONE
+                roomList.visibility = View.VISIBLE
+                StatusView.show(roomList, state.message) { catalog.loadRooms() }
+            }
+
+            is UiState.Success -> renderFavorites(state.data)
+        }
     }
 
-    private fun renderFavorites() {
+    private fun renderFavorites(rooms: List<Room>) {
         roomList.removeAllViews()
-        val favorites = RoomRepository.getFavoriteRooms()
+
+        val favoriteIds = store.ids()
+        val favorites = rooms.filter { it.id in favoriteIds }
+
         emptyState.visibility = if (favorites.isEmpty()) View.VISIBLE else View.GONE
         roomList.visibility = if (favorites.isEmpty()) View.GONE else View.VISIBLE
 
         favorites.forEach { room ->
             val card = layoutInflater.inflate(R.layout.item_room, roomList, false)
-            bindRoomCard(card, room)
+            RoomCardBinder.bind(
+                card = card,
+                room = room,
+                store = store,
+                onFavoriteToggled = { renderFavorites(rooms) },
+                onClick = { selected ->
+                    (activity as? MainActivity)?.openRoomDetail(selected.id)
+                }
+            )
             roomList.addView(card)
         }
-    }
-
-    private fun bindRoomCard(card: View, room: Room) {
-        card.findViewById<ImageView>(R.id.room_image).setImageResource(room.imageResId)
-        card.findViewById<TextView>(R.id.room_name).text = room.name
-        card.findViewById<TextView>(R.id.room_bed_type).text = room.bedType
-        card.findViewById<TextView>(R.id.room_capacity).text = room.capacity.toString()
-        updateFavoriteIcon(card, room.id)
-
-        card.findViewById<FrameLayout>(R.id.favorite_button).setOnClickListener {
-            RoomRepository.toggleFavorite(room.id)
-            renderFavorites()
-        }
-        card.setOnClickListener {
-            (activity as? MainActivity)?.openRoomDetail(room.id)
-        }
-    }
-
-    private fun updateFavoriteIcon(card: View, roomId: String) {
-        val heart = card.findViewById<ImageView>(R.id.favorite_heart)
-        val favorite = RoomRepository.isFavorite(roomId)
-
-        heart.setImageResource(
-            if (favorite) {
-                R.drawable.ic_favorite_filled
-            } else {
-                R.drawable.ic_favorite_outline
-            }
-        )
     }
 }

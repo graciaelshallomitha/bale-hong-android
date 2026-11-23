@@ -52,8 +52,22 @@
 
     </FrameLayout>
 
+    <!-- Status loading / error -->
+    <TextView
+        android:id="@+id/detail_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:textColor="@color/bale_green_dark"
+        android:fontFamily="@font/jost_regular"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
     <!-- Panel informasi kamar -->
     <ScrollView
+        android:id="@+id/detail_panel"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
