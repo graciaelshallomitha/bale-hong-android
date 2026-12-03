@@ -10,7 +10,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.data.FavoriteStore
 import com.example.balehong.data.Room
@@ -18,6 +17,7 @@ import com.example.balehong.ui.common.FacilityUi
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.collectWhenStarted
 import com.example.balehong.ui.common.loadRoomImage
+import com.example.balehong.ui.navigation.Navigator
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -77,7 +77,7 @@ class RoomDetailFragment : Fragment() {
         facilitiesContainer = view.findViewById(R.id.detail_facilities_container)
 
         view.findViewById<View>(R.id.button_back).setOnClickListener {
-            parentFragmentManager.popBackStack()
+            requireActivity().finish()
         }
 
         favoriteIcon.setOnClickListener {
@@ -93,7 +93,7 @@ class RoomDetailFragment : Fragment() {
 
         reserveButton.setOnClickListener {
             // Kamar yang dilihat langsung terpilih di formulir reservasi.
-            (activity as? MainActivity)?.openBookPage(roomId.takeIf { it != INVALID_ID })
+            Navigator.openBook(requireContext(), roomId.takeIf { it != INVALID_ID })
         }
 
         if (roomId == INVALID_ID) {

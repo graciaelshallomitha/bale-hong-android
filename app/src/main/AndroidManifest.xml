@@ -24,6 +24,31 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.rooms.RoomsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.review.ReviewActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.review.AddReviewActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.book.BookActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.favorite.FavoriteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.detail.RoomDetailActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.data.FavoriteStore
 import com.example.balehong.data.Room
@@ -16,6 +15,7 @@ import com.example.balehong.ui.common.RoomCardBinder
 import com.example.balehong.ui.common.StatusView
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.collectWhenStarted
+import com.example.balehong.ui.navigation.Navigator
 
 class RoomsFragment : Fragment() {
 
@@ -36,7 +36,7 @@ class RoomsFragment : Fragment() {
         roomList = view.findViewById(R.id.room_list_container)
         favorites = FavoriteStore.get(requireContext())
 
-        catalog.retryRoomsIfFailed()
+        catalog.ensureRoomsLoaded()
 
         collectWhenStarted {
             catalog.rooms.collect { render(it) }
@@ -60,7 +60,7 @@ class RoomsFragment : Fragment() {
                 state.data.forEach { room ->
                     val card = layoutInflater.inflate(R.layout.item_room, roomList, false)
                     RoomCardBinder.bind(card, room, favorites) { selected ->
-                        (activity as? MainActivity)?.openRoomDetail(selected.id)
+                        Navigator.openRoomDetail(requireContext(), selected.id)
                     }
                     roomList.addView(card)
                 }

@@ -15,7 +15,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.data.Room
 import com.example.balehong.data.Rule
@@ -25,7 +24,9 @@ import com.example.balehong.ui.common.FacilityUi
 import com.example.balehong.ui.common.StatusView
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.dp
+import com.example.balehong.ui.base.Tab
 import com.example.balehong.ui.common.collectWhenStarted
+import com.example.balehong.ui.navigation.Navigator
 import com.example.balehong.ui.common.loadRoomImage
 
 class HomeFragment : Fragment() {
@@ -49,6 +50,10 @@ class HomeFragment : Fragment() {
 
         setupNavigation()
 
+        catalog.ensureRoomsLoaded()
+        catalog.ensureSharedFacilitiesLoaded()
+        catalog.ensureRulesLoaded()
+
         collectWhenStarted {
             catalog.rooms.collect { renderRooms(it) }
         }
@@ -61,13 +66,13 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupNavigation() {
-        val main = { activity as? MainActivity }
+        val context = requireContext()
 
-        binding.shortcutRooms.setOnClickListener { main()?.openRoomsPage() }
-        binding.shortcutReview.setOnClickListener { main()?.openReviewPage() }
-        binding.shortcutFavorite.setOnClickListener { main()?.openFavoritePage() }
-        binding.shortcutBooking.setOnClickListener { main()?.openBookPage() }
-        binding.actionAllRooms.setOnClickListener { main()?.openRoomsPage() }
+        binding.shortcutRooms.setOnClickListener { Navigator.openTab(context, Tab.ROOMS) }
+        binding.shortcutReview.setOnClickListener { Navigator.openTab(context, Tab.REVIEW) }
+        binding.shortcutFavorite.setOnClickListener { Navigator.openFavorite(context) }
+        binding.shortcutBooking.setOnClickListener { Navigator.openTab(context, Tab.BOOK) }
+        binding.actionAllRooms.setOnClickListener { Navigator.openTab(context, Tab.ROOMS) }
     }
 
     // ---------- Pilihan kamar (dua kamar pertama dari API) ----------
@@ -134,7 +139,7 @@ class HomeFragment : Fragment() {
         name.text = room.name
         bed.text = room.bedType
         capacity.text = room.capacity.toString()
-        card.setOnClickListener { (activity as? MainActivity)?.openRoomDetail(room.id) }
+        card.setOnClickListener { Navigator.openRoomDetail(requireContext(), room.id) }
     }
 
     /** INVISIBLE (bukan GONE) agar lebar kartu tetap separuh layar saat hanya ada satu kamar. */

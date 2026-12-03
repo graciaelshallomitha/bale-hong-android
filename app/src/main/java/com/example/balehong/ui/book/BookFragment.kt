@@ -25,6 +25,7 @@ import com.example.balehong.data.Room
 import com.example.balehong.ui.CatalogViewModel
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.collectWhenStarted
+import com.example.balehong.ui.navigation.Navigator
 import android.text.Editable
 import android.text.TextWatcher
 class BookFragment : Fragment() {
@@ -55,9 +56,17 @@ class BookFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Dari Detail Kamar, ID kamar dikirim lewat Intent agar langsung terpilih di dropdown.
+        // Hanya dibaca saat pertama dibuat, supaya pilihan pengguna tidak tertimpa setelah rotasi.
+        if (savedInstanceState == null) {
+            val roomId = requireActivity().intent.getIntExtra(Navigator.EXTRA_ROOM_ID, -1)
+            if (roomId != -1) viewModel.selectedRoomId = roomId
+        }
+
         setupRoomTypeDropdown()
         restoreFormData()
-        catalog.retryRoomsIfFailed()
+        catalog.ensureRoomsLoaded()
+        catalog.ensureContactNumberLoaded()
 
         collectWhenStarted {
             catalog.rooms.collect { state ->

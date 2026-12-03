@@ -8,7 +8,6 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.data.FavoriteStore
 import com.example.balehong.data.Room
@@ -17,6 +16,7 @@ import com.example.balehong.ui.common.RoomCardBinder
 import com.example.balehong.ui.common.StatusView
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.collectWhenStarted
+import com.example.balehong.ui.navigation.Navigator
 
 class FavoriteFragment : Fragment() {
 
@@ -39,7 +39,7 @@ class FavoriteFragment : Fragment() {
         emptyState = view.findViewById(R.id.favorite_empty_state)
         store = FavoriteStore.get(requireContext())
 
-        catalog.retryRoomsIfFailed()
+        catalog.ensureRoomsLoaded()
 
         collectWhenStarted {
             catalog.rooms.collect { render(it) }
@@ -67,6 +67,8 @@ class FavoriteFragment : Fragment() {
     private fun renderFavorites(rooms: List<Room>) {
         roomList.removeAllViews()
 
+        // Favorit disimpan sebagai ID; data kamar selalu segar dari API.
+        // Kamar yang sudah dihapus admin otomatis tidak tampil.
         val favoriteIds = store.ids()
         val favorites = rooms.filter { it.id in favoriteIds }
 
@@ -81,7 +83,7 @@ class FavoriteFragment : Fragment() {
                 store = store,
                 onFavoriteToggled = { renderFavorites(rooms) },
                 onClick = { selected ->
-                    (activity as? MainActivity)?.openRoomDetail(selected.id)
+                    Navigator.openRoomDetail(requireContext(), selected.id)
                 }
             )
             roomList.addView(card)

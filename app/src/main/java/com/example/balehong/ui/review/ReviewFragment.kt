@@ -1,26 +1,34 @@
 package com.example.balehong.ui.review
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.adapter.ReviewAdapter
 import com.example.balehong.data.Review
 import com.example.balehong.ui.common.UiState
 import com.example.balehong.ui.common.collectWhenStarted
+import com.example.balehong.ui.navigation.Navigator
 import java.util.Locale
 
 class ReviewFragment : Fragment() {
 
     private val viewModel: ReviewViewModel by activityViewModels()
+
+    // Setelah AddReviewActivity berhasil mengirim ulasan (RESULT_OK), daftar dimuat ulang.
+    private val addReviewLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) viewModel.loadReviews()
+        }
 
     private lateinit var reviewAdapter: ReviewAdapter
     private lateinit var overallRating: TextView
@@ -42,6 +50,8 @@ class ReviewFragment : Fragment() {
         statusText = view.findViewById(R.id.review_status)
         reviewRecyclerView = view.findViewById(R.id.review_recycler_view)
 
+        viewModel.loadIfNeeded()
+
         reviewAdapter = ReviewAdapter(emptyList())
         reviewRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -49,7 +59,7 @@ class ReviewFragment : Fragment() {
         }
 
         view.findViewById<LinearLayout>(R.id.add_review_button).setOnClickListener {
-            (requireActivity() as MainActivity).openAddReviewPage()
+            addReviewLauncher.launch(Navigator.addReviewIntent(requireContext()))
         }
 
         collectWhenStarted {

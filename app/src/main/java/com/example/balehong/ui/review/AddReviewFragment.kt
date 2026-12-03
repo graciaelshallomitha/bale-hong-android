@@ -1,5 +1,6 @@
 package com.example.balehong.ui.review
 
+import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,7 +11,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import com.example.balehong.MainActivity
 import com.example.balehong.R
 import com.example.balehong.ui.common.collectWhenStarted
 
@@ -126,9 +126,9 @@ class AddReviewFragment : Fragment() {
             SubmitState.Success -> {
                 viewModel.consumeSubmitResult()
                 Toast.makeText(requireContext(), "Ulasan berhasil dikirim", Toast.LENGTH_SHORT).show()
-                (requireActivity() as MainActivity)
-                    .onBackPressedDispatcher
-                    .onBackPressed()
+                // RESULT_OK memberi tahu ReviewActivity agar memuat ulang daftar ulasan.
+                requireActivity().setResult(Activity.RESULT_OK)
+                requireActivity().finish()
             }
 
             is SubmitState.Failed -> {

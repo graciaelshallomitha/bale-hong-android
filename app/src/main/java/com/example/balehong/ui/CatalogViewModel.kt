@@ -34,24 +34,37 @@ class CatalogViewModel : ViewModel() {
     private val _contactNumber = MutableStateFlow<String?>(null)
     val contactNumber: StateFlow<String?> = _contactNumber.asStateFlow()
 
-    init {
-        loadRooms()
-        loadSharedFacilities()
-        loadRules()
-        loadContactNumber()
+    // Setiap Activity punya instance sendiri, jadi data hanya dimuat bila layar tersebut membutuhkannya.
+    private var roomsRequested = false
+    private var sharedFacilitiesRequested = false
+    private var rulesRequested = false
+    private var contactRequested = false
+
+    /** Memuat kamar bila belum pernah diminta, atau mengulang bila sebelumnya gagal. */
+    fun ensureRoomsLoaded() {
+        if (!roomsRequested || _rooms.value is UiState.Error) loadRooms()
+    }
+
+    fun ensureSharedFacilitiesLoaded() {
+        if (!sharedFacilitiesRequested || _sharedFacilities.value is UiState.Error) loadSharedFacilities()
+    }
+
+    fun ensureRulesLoaded() {
+        if (!rulesRequested || _rules.value is UiState.Error) loadRules()
+    }
+
+    fun ensureContactNumberLoaded() {
+        if (!contactRequested) loadContactNumber()
     }
 
     fun loadRooms() {
+        roomsRequested = true
         _rooms.value = UiState.Loading
         viewModelScope.launch { _rooms.value = repository.getRooms().toUiState() }
     }
 
-    /** Dipakai halaman yang butuh daftar kamar: hanya memuat ulang bila sebelumnya gagal. */
-    fun retryRoomsIfFailed() {
-        if (_rooms.value is UiState.Error) loadRooms()
-    }
-
     fun loadSharedFacilities() {
+        sharedFacilitiesRequested = true
         _sharedFacilities.value = UiState.Loading
         viewModelScope.launch {
             _sharedFacilities.value = repository.getSharedFacilities().toUiState()
@@ -59,11 +72,13 @@ class CatalogViewModel : ViewModel() {
     }
 
     fun loadRules() {
+        rulesRequested = true
         _rules.value = UiState.Loading
         viewModelScope.launch { _rules.value = repository.getRules().toUiState() }
     }
 
     fun loadContactNumber() {
+        contactRequested = true
         viewModelScope.launch {
             repository.getContactNumber().onSuccess { _contactNumber.value = it }
         }

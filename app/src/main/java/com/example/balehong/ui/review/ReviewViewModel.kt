@@ -30,12 +30,16 @@ class ReviewViewModel : ViewModel() {
     private val _submitState = MutableStateFlow<SubmitState>(SubmitState.Idle)
     val submitState: StateFlow<SubmitState> = _submitState.asStateFlow()
 
-    init {
-        loadReviews()
+    private var requested = false
+
+    /** Dipanggil layar daftar ulasan; layar Tambah Ulasan tidak perlu mengunduh daftar. */
+    fun loadIfNeeded() {
+        if (!requested) loadReviews()
     }
 
     /** Bila data lama sudah ada, tetap ditampilkan selama pembaruan berjalan di latar belakang. */
     fun loadReviews() {
+        requested = true
         if (_reviews.value !is UiState.Success) _reviews.value = UiState.Loading
 
         viewModelScope.launch {
@@ -53,10 +57,8 @@ class ReviewViewModel : ViewModel() {
         _submitState.value = SubmitState.Submitting
         viewModelScope.launch {
             repository.submitReview(name, message, rating).fold(
-                onSuccess = {
-                    _submitState.value = SubmitState.Success
-                    loadReviews()
-                },
+                // Daftar ulasan dimuat ulang oleh ReviewActivity ketika menerima RESULT_OK.
+                onSuccess = { _submitState.value = SubmitState.Success },
                 onFailure = { _submitState.value = SubmitState.Failed(it.toUserMessage()) }
             )
         }
