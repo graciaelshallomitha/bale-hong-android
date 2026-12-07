@@ -4,7 +4,7 @@ Aplikasi Android untuk **Bale Hong Stay & Kost Eksklusif** (Banguntapan, Bantul)
 
 Dikembangkan oleh **Kelompok 8** sebagai proyek akhir mata kuliah Pemrograman Perangkat Bergerak (Sekolah Vokasi UGM).
 
-> Aplikasi ini membutuhkan backend Laravel REST API. Lihat bagian [Menjalankan Backend](#menjalankan-backend).
+Aplikasi mengambil seluruh datanya dari backend Laravel REST API yang sudah dipublikasikan dengan HTTPS, sehingga **APK dapat langsung dipasang dan dipakai** tanpa menjalankan backend sendiri. Lihat [Unduh APK](#unduh-apk).
 
 ## Daftar Isi
 - [Fitur](#fitur)
@@ -13,9 +13,9 @@ Dikembangkan oleh **Kelompok 8** sebagai proyek akhir mata kuliah Pemrograman Pe
 - [Arsitektur](#arsitektur)
 - [Struktur Project](#struktur-project)
 - [Endpoint API](#endpoint-api)
-- [Menjalankan Backend](#menjalankan-backend)
-- [Menjalankan Aplikasi Android](#menjalankan-aplikasi-android)
 - [Unduh APK](#unduh-apk)
+- [Menjalankan Aplikasi dari Kode](#menjalankan-aplikasi-dari-kode)
+- [Menjalankan Backend Lokal (opsional)](#menjalankan-backend-lokal-opsional)
 - [Pengujian](#pengujian)
 - [Keterbatasan](#keterbatasan)
 - [Tim](#tim)
@@ -55,13 +55,13 @@ Aplikasi tidak memerlukan login dan tidak ada transaksi online; reservasi disele
 | Asynchronous | Kotlin Coroutines |
 | Gambar | Coil |
 | Penyimpanan lokal | SharedPreferences (kamar favorit) |
-| Backend | Laravel REST API (dijalankan dengan Docker) |
+| Backend | Laravel 13 REST API (PHP 8.4, MySQL), dipublikasikan dengan HTTPS |
 | SDK | minSdk 24, targetSdk dan compileSdk 37 |
 
 ## Arsitektur
 
 ```
-Activity ─► Fragment ─► ViewModel ─► Repository ─► Retrofit ─► Laravel API
+Activity ─► Fragment ─► ViewModel ─► Repository ─► Retrofit ─► Laravel API (HTTPS)
                 │                        │
                 │                        └─► FavoriteStore (SharedPreferences)
                 └─ merender UiState: Loading | Success | Error
@@ -107,23 +107,50 @@ app/src/main/java/com/example/balehong/
 
 ## Endpoint API
 
-Seluruh endpoint bersifat publik dan dipanggil dari aplikasi.
+Alamat server produksi: `https://mitha-balehong-api.trpl25.com/api/`. Seluruh endpoint di bawah bersifat publik dan dipanggil dari aplikasi.
 
 | Method | Endpoint | Dipakai oleh |
 |---|---|---|
-| GET | `/api/rooms` | Beranda, Daftar Kamar, Favorit, Reservasi |
-| GET | `/api/rooms/{id}` | Detail Kamar |
-| GET | `/api/reviews` | Ulasan |
-| POST | `/api/reviews` | Tambah Ulasan |
-| GET | `/api/peraturan` | Beranda |
-| GET | `/api/fasilitas` | Beranda (kategori "Umum") |
-| GET | `/api/profil-brand` | Reservasi (nomor WhatsApp pengelola) |
+| GET | `/rooms` | Beranda, Daftar Kamar, Favorit, Reservasi |
+| GET | `/rooms/{id}` | Detail Kamar |
+| GET | `/reviews` | Ulasan |
+| POST | `/reviews` | Tambah Ulasan |
+| GET | `/peraturan` | Beranda |
+| GET | `/fasilitas` | Beranda (kategori "Umum") |
+| GET | `/profil-brand` | Reservasi (nomor WhatsApp pengelola) |
 
-Format respons: `{ "status": "success", "data": ... }`.
+Format respons: `{ "status": "success", "data": ... }`. Endpoint pengelolaan data (kamar, fasilitas, peraturan, dan lainnya) hanya untuk admin dan tidak dipakai aplikasi.
 
-## Menjalankan Backend
+## Unduh APK
 
-Backend berada di repositori terpisah: **`https://github.com/hafidhdzaki/balehong-backend.git>`**. Prasyarat: Docker Desktop.
+APK siap pasang tersedia di halaman **[Releases](../../releases/latest)** repositori ini.
+
+1. Unduh `BaleHong-v1.0.0.apk` dari bagian **Assets** pada rilis terbaru.
+2. Di perangkat Android, izinkan pemasangan dari sumber ini ketika diminta.
+3. Buka berkas APK dan pasang, lalu buka aplikasi dengan koneksi internet aktif.
+
+> APK ini adalah build debug untuk keperluan perkuliahan, sehingga sebagian perangkat menampilkan peringatan Play Protect saat memasang. Seluruh data diambil dari server produksi, jadi aplikasi memerlukan koneksi internet.
+
+## Menjalankan Aplikasi dari Kode
+
+1. Buka folder proyek dengan **Android Studio**, lalu tunggu Gradle sync selesai.
+2. Nyalakan emulator (atau sambungkan perangkat).
+3. Jalankan aplikasi (**Run ▶**). Alamat server di `data/remote/ApiConfig.kt` secara bawaan menunjuk ke server produksi, jadi aplikasi langsung dapat memuat data.
+
+Untuk memakai backend lokal, ubah `BASE_URL` di `data/remote/ApiConfig.kt`:
+
+| Cara koneksi | `BASE_URL` |
+|---|---|
+| Server produksi (bawaan) | `https://mitha-balehong-api.trpl25.com/api/` |
+| Emulator dengan `adb reverse tcp:8000 tcp:8000` | `http://localhost:8000/api/` |
+| Emulator tanpa `adb reverse` | `http://10.0.2.2:8000/api/` |
+| HP fisik, satu Wi-Fi dengan laptop | `http://<IP-laptop>:8000/api/` (tambahkan IP di `res/xml/network_security_config.xml`) |
+
+`adb reverse` perlu diulang setiap emulator dinyalakan ulang. HTTP polos hanya diizinkan untuk alamat development melalui `network_security_config.xml`; server produksi memakai HTTPS.
+
+## Menjalankan Backend Lokal (opsional)
+
+Bagian ini hanya diperlukan bila ingin mengembangkan dengan backend sendiri. Backend berada di repositori terpisah milik Back-End Developer: **<https://github.com/hafidhdzaki/balehong-backend>** (repositori ini dapat memerlukan akses kolaborator). Prasyarat: Docker Desktop.
 
 Di folder backend, buat `compose.dev.yaml`:
 
@@ -161,40 +188,7 @@ docker compose -f compose.dev.yaml run --rm api sh -c "touch database/database.s
 docker compose -f compose.dev.yaml up api
 ```
 
-Pastikan `http://localhost:8000/api/rooms` mengembalikan JSON.
-
-## Menjalankan Aplikasi Android
-
-1. Buka folder proyek dengan **Android Studio**, lalu tunggu Gradle sync selesai.
-2. Nyalakan emulator (atau sambungkan perangkat).
-3. Teruskan port server ke emulator (diulang setiap emulator dinyalakan ulang):
-
-   ```bash
-   adb reverse tcp:8000 tcp:8000
-   ```
-
-4. Pastikan alamat server di `data/remote/ApiConfig.kt` sesuai:
-
-   | Cara koneksi | `BASE_URL` |
-   |---|---|
-   | Emulator dengan `adb reverse` | `http://localhost:8000/api/` |
-   | Emulator tanpa `adb reverse` | `http://10.0.2.2:8000/api/` |
-   | HP fisik, satu Wi-Fi dengan laptop | `http://<IP-laptop>:8000/api/` (tambahkan IP di `res/xml/network_security_config.xml`) |
-   | Server produksi | `https://<domain>/api/` |
-
-5. Jalankan aplikasi (**Run ▶**).
-
-> HTTP polos hanya diizinkan untuk alamat development melalui `network_security_config.xml`. Untuk produksi gunakan HTTPS.
-
-## Unduh APK
-
-APK siap pasang tersedia di halaman **[Releases](../../releases/latest)** repositori ini.
-
-1. Unduh file `app-debug.apk` dari bagian **Assets** pada rilis terbaru.
-2. Di perangkat Android, izinkan pemasangan dari sumber ini ketika diminta.
-3. Buka berkas APK dan pasang.
-
-> Aplikasi hanya menampilkan data bila server backend dapat dijangkau dari perangkat. Alamat server yang tertanam pada APK mengikuti nilai `BASE_URL` saat APK dibuat.
+Pastikan `http://localhost:8000/api/rooms` mengembalikan JSON. Data awal dari seeder hanya berisi satu kamar contoh; tambahkan kamar, fasilitas, dan peraturan lewat endpoint admin.
 
 ## Pengujian
 
@@ -204,7 +198,7 @@ Unit test untuk parsing JSON dan pemetaan data tersedia di `app/src/test`:
 ./gradlew test
 ```
 
-Pengujian manual yang dilakukan: navigasi seluruh Activity dan bottom navigation, pemuatan data dari API, favorit tetap tersimpan setelah aplikasi ditutup, kirim ulasan, reservasi ke WhatsApp, dan tampilan error saat server dimatikan.
+Pengujian manual mencakup navigasi seluruh Activity dan bottom navigation, pemuatan data dari API, favorit yang tetap tersimpan setelah aplikasi ditutup, pengiriman ulasan, reservasi ke WhatsApp, dan tampilan error saat server tidak terjangkau.
 
 ## Keterbatasan
 
@@ -212,6 +206,7 @@ Pengujian manual yang dilakukan: navigasi seluruh Activity dan bottom navigation
 - Ketersediaan kamar mengikuti status kamar di backend; belum ada pengecekan ketersediaan per tanggal.
 - Tidak ada login dan transaksi online; konfirmasi reservasi dilakukan pemilik lewat WhatsApp.
 - Data kamar dan foto dikelola melalui API admin backend.
+- Server produksi berjalan pada hosting bersama untuk keperluan perkuliahan, sehingga ketersediaannya tidak dijamin setelah masa penilaian.
 
 ## Tim
 
