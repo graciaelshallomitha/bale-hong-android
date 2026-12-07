@@ -14,7 +14,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
  * Wajib diakhiri "/" karena Retrofit menggabungkannya dengan path relatif pada interface API.
  */
 object ApiConfig {
-    const val BASE_URL = "http://localhost:8000/api/"
+    const val BASE_URL = "https://mitha-balehong-api.trpl25.com/api/"
 
     private val LOCAL_HOSTS = setOf("localhost", "127.0.0.1", "10.0.2.2")
 

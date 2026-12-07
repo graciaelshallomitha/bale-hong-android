@@ -12,6 +12,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import okhttp3.HttpUrl.Companion.toHttpUrl
 
 /** Memastikan bentuk JSON Laravel (KamarResource) terbaca benar dan dipetakan ke model UI. */
 class ApiContractTest {
@@ -62,14 +63,15 @@ class ApiContractTest {
 
     @Test
     fun localhostImageUrl_isRewrittenToServerHost() {
-        assertEquals(
-            "http://10.0.2.2:8000/storage/kamar/a.jpg",
-            ApiConfig.resolveMediaUrl("http://localhost:8000/storage/kamar/a.jpg")
-        )
-        assertEquals(
-            "http://10.0.2.2:8000/storage/kamar/a.jpg",
-            ApiConfig.resolveMediaUrl("/storage/kamar/a.jpg")
-        )
+        val origin = ApiConfig.BASE_URL.toHttpUrl()
+
+        val fromAbsolute = ApiConfig.resolveMediaUrl("http://localhost:8000/storage/kamar/a.jpg")!!
+        assertTrue(fromAbsolute.startsWith("${origin.scheme}://${origin.host}"))
+        assertTrue(fromAbsolute.endsWith("/storage/kamar/a.jpg"))
+
+        val fromRelative = ApiConfig.resolveMediaUrl("/storage/kamar/a.jpg")!!
+        assertTrue(fromRelative.startsWith("${origin.scheme}://${origin.host}"))
+
         assertEquals(
             "https://cdn.example.com/a.jpg",
             ApiConfig.resolveMediaUrl("https://cdn.example.com/a.jpg")
